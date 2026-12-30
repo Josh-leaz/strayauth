@@ -29,6 +29,8 @@ has promised it. The [milestones](https://github.com/standing-order-labs/strayau
 
 ## 4. Everyday use
 
+- A replay that starts again when the ledger changes ([#22](https://github.com/standing-order-labs/strayauth/issues/22)) (done, not released yet).
+- Transactions read from a file ([#10](https://github.com/standing-order-labs/strayauth/issues/10)) (done, not released yet).
 - Reports that show the arguments of a stray call ([#45](https://github.com/standing-order-labs/strayauth/issues/45)) and mark accepted findings ([#44](https://github.com/standing-order-labs/strayauth/issues/44)).
 - A release on crates.io (idea).
 - A ready-made GitHub Actions step for contract repositories ([#50](https://github.com/standing-order-labs/strayauth/issues/50)).
@@ -40,8 +42,8 @@ has promised it. The [milestones](https://github.com/standing-order-labs/strayau
 - **Scanning other people's contracts in bulk.** It would produce a list of targets before it produced
   a repair.
 - **Judging harm without the author.** See [decision 4](adr/0004-authors-supply-the-invariants.md).
-- **Faults other than detached entries.** Other tools cover them, and the
-  [README](../README.md#related-work) names them.
+- **Faults other than detached entries.** Other tools cover them, and
+  [Similar projects](comparison.md) names them.
 
 ## If the maintainer is not available
 

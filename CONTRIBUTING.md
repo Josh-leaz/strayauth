@@ -25,6 +25,36 @@ Thank you for looking. This page says how to get a change in.
 6. Open a pull request. If it finishes an issue, its description must include
    `Closes #<issue number>`.
 
+### Where does my change go?
+
+| I want to | Edit | Test | Docs page |
+| --- | --- | --- | --- |
+| Change how entries are found or replayed | `crates/strayauth/src/probe.rs` | `crates/strayauth/tests/replay.rs` | `docs/architecture.md` |
+| Change what counts as tied or stray | `crates/strayauth/src/entry.rs` | tests in the same file | `docs/concepts.md` |
+| Change the printed report or an assertion | `crates/strayauth/src/report.rs` | `crates/strayauth/tests/display.rs`, `crates/strayauth/tests/assertions.rs` | `docs/reference/library.md` |
+| Add an option to the command line | `crates/strayauth-cli/src/main.rs` | `crates/strayauth-cli/tests/cli.rs` | `docs/reference/cli.md` |
+| Change what `replay` reads from a network | `crates/strayauth-cli/src/replay.rs`, `crates/strayauth-cli/src/rpc.rs` | tests in the same files | `docs/guides/checking-transactions.md` |
+| Change the JSON or Markdown report | `crates/strayauth-cli/src/json.rs`, `crates/strayauth-cli/src/markdown.rs` | tests in the same files | `docs/reference/json.md` |
+| Add an example contract | a crate in `contracts/`, `scripts/build-wasm.sh` | `crates/strayauth/tests/specimens.rs` | `docs/specimens.md` |
+
+A change to something in [Guarantees](docs/guarantees.md) updates that page too.
+
+### Before you open the pull request
+
+- [ ] A test fails without your change.
+- [ ] Nothing unknown is printed as clean.
+- [ ] The docs page is updated, and the changelog if users will notice.
+- [ ] The description says `Closes #<issue number>` and which commands you ran.
+
+### What happens next
+
+If this is your first pull request here, the maintainer starts the checks by hand. After that they run on every
+push, on Linux and Windows. You get a first answer within 24 to 48 hours. Review comments are answered with new
+commits on the same branch. When the required checks pass and the review is done, the maintainer merges it, and it
+is in the next release.
+
+### Style
+
 Keep one pull request to one topic. Commit messages start with a type, such as `fix(lib): ...` or
 `docs: ...`, and say why in the body when the reason is not obvious.
 

@@ -7,6 +7,7 @@
 | [Getting started](getting-started.md) | How to run it and add it to a contract |
 | [Concepts](concepts.md) | What a stray authorization is and why tests miss it |
 | [Limitations](limitations.md) | What a clean result does not tell you |
+| [Guarantees](guarantees.md) | What you can rely on, and the test behind each promise |
 
 ## Guides
 
@@ -35,6 +36,7 @@
 | [Architecture](architecture.md) | How a run works and which file does what |
 | [Decision records](adr/README.md) | Why it works this way, and what was turned down |
 | [Threat model](threat-model.md) | The attack, and the risks of the tool itself |
+| [Similar projects](comparison.md) | What other tools do, and how they differ |
 | [Testnet record](deployments/testnet.md) | What was deployed, what happened, how to repeat it |
 
 ## Working on it

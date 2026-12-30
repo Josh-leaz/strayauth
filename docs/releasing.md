@@ -17,7 +17,9 @@ The crates in `crates/` and the specimens share one version. Before 1.0:
 1. Check that CI is green on `main`, and that no open issue describes a wrong clean result.
 2. Run the demo on testnet and update [the record](deployments/testnet.md).
 3. Move the entries under "Unreleased" in the [changelog](../CHANGELOG.md) to the new version, with the
-   date. Set the version in `Cargo.toml` and in `crates/strayauth-cli/Cargo.toml`.
+   date. Set the version in `Cargo.toml` and in `crates/strayauth-cli/Cargo.toml`, and the tag in the quick start
+   of the [README](../README.md#quick-start). Remove "not released yet" from the README, the
+   [roadmap](ROADMAP.md) and the [guarantees](guarantees.md) where it is no longer true.
 4. Run the Release workflow by hand on that branch. It builds the programs and publishes nothing.
    Open a pull request with that change alone, and merge it when CI is green.
 5. Tag the merge commit and push the tag:
