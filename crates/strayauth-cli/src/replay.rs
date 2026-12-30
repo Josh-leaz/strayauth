@@ -128,6 +128,14 @@ pub fn run_on_file(
     later: u32,
     assume_signed: &[ScAddress],
 ) -> Result<Report, ReplayError> {
+    // The same check as over RPC. The host would stop with a panic instead of an error.
+    let supported = Env::default().ledger().get().protocol_version;
+    if ledger.protocol_version > supported {
+        return Err(ReplayError::Protocol {
+            network: ledger.protocol_version,
+            supported,
+        });
+    }
     let call = tx.call.clone();
     let mut probe = Probe::new(Env::clone, move |_, _| call.clone())
         .on_ledger(ledger)
