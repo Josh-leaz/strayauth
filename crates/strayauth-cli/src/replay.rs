@@ -512,3 +512,30 @@ mod tests {
         assert!(text(&tx, &report).contains("note:"));
     }
 }
+
+#[cfg(test)]
+mod file_tests {
+    use super::{ledger::saved, *};
+    use crate::tx::{
+        decode,
+        tests::{envelope, invoke},
+    };
+    use soroban_sdk::testutils::Address as _;
+    use strayauth::Verdict;
+
+    fn deposit() -> (LedgerSnapshot, ContractTx) {
+        let saved = saved(Address::generate);
+        let call = saved.deposit.as_xdr().clone();
+        let tx = decode(&envelope(1, None, invoke(call, vec![]))).unwrap();
+        (saved.ledger, tx)
+    }
+
+    #[test]
+    fn a_file_finds_the_stray_transfer() {
+        let (ledger, tx) = deposit();
+        let report = run_on_file(ledger, &tx, 0, &[]).unwrap();
+        assert_eq!(report.findings.len(), 1);
+        assert_eq!(report.findings[0].verdict, Verdict::Detached);
+        assert_eq!(report.findings[0].call_still_works, Some(false));
+    }
+}
