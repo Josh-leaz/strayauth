@@ -232,6 +232,21 @@ mod tests {
     use std::cell::Cell;
     use strayauth::{Call, Kind, LedgerSnapshot, Verdict};
 
+    #[test]
+    fn a_ledger_file_gives_the_same_report_as_rpc() {
+        let (server, tx) = server(u32::MAX);
+        let ledger = server.ledger.borrow().clone();
+        let from_file = run_on_file(ledger, &tx, 0, &[]).unwrap();
+        let over_rpc = run(server, &tx, 0, &[]).unwrap();
+        assert_eq!(from_file.findings.len(), 1);
+        assert_eq!(from_file.findings[0].verdict, over_rpc.findings[0].verdict);
+        assert_eq!(
+            from_file.findings[0].differences,
+            over_rpc.findings[0].differences
+        );
+        assert_eq!(from_file.to_string(), over_rpc.to_string());
+    }
+
     /// What happens on the network after an answer about these keys.
     type Event = Box<dyn Fn(&[LedgerKey], &mut LedgerSnapshot)>;
 
@@ -537,5 +552,13 @@ mod file_tests {
         assert_eq!(report.findings.len(), 1);
         assert_eq!(report.findings[0].verdict, Verdict::Detached);
         assert_eq!(report.findings[0].call_still_works, Some(false));
+    }
+
+    #[test]
+    fn a_newer_protocol_in_the_file_is_an_error() {
+        let (mut ledger, tx) = deposit();
+        ledger.protocol_version += 1;
+        let error = run_on_file(ledger, &tx, 0, &[]).unwrap_err();
+        assert!(matches!(error, ReplayError::Protocol { .. }), "{error}");
     }
 }
