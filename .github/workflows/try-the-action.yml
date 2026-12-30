@@ -5,7 +5,7 @@ on:
   pull_request:
     paths: [action.yml, .github/workflows/try-the-action.yml]
   push:
-    branches: [main]
+    branches: [proof-github-action]
     paths: [action.yml, .github/workflows/try-the-action.yml]
   workflow_dispatch:
 
