@@ -105,3 +105,32 @@ fn a_missing_file_ends_with_two() {
     assert!(errors.contains("nowhere.json"), "{errors}");
     assert!(!errors.contains("panicked"), "{errors}");
 }
+
+#[test]
+fn a_file_and_a_server_together_are_refused() {
+    let saved = saved(Address::generate);
+    let tx = transaction(&saved.deposit);
+    let args = [
+        "replay",
+        "--ledger-file",
+        "ledger.json",
+        "--rpc-url",
+        "http://127.0.0.1:9",
+    ];
+    let (code, report, errors) = strayauth(&args, &tx);
+    assert_eq!(code, Some(2), "{report}{errors}");
+    assert!(errors.contains("cannot be used with"), "{errors}");
+}
+
+#[test]
+fn without_a_file_or_a_server_it_says_what_to_pass() {
+    let saved = saved(Address::generate);
+    let output = Command::new(env!("CARGO_BIN_EXE_strayauth"))
+        .args(["replay", "--tx", &transaction(&saved.deposit)])
+        .env_remove("STELLAR_RPC_URL")
+        .output()
+        .unwrap();
+    let errors = String::from_utf8(output.stderr).unwrap();
+    assert_eq!(output.status.code(), Some(2), "{errors}");
+    assert!(errors.contains("--rpc-url or --ledger-file"), "{errors}");
+}
