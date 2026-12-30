@@ -78,3 +78,30 @@ fn a_saved_ledger_is_replayed_without_a_server() {
     assert!(report.contains(".transfer; anyone holding it"), "{report}");
     assert_eq!(errors, "");
 }
+
+#[test]
+fn a_file_that_is_not_a_ledger_ends_with_two() {
+    let saved = saved(Address::generate);
+    let tx = transaction(&saved.deposit);
+    let file = path("broken.json");
+    std::fs::write(&file, "{ \"protocol_version\": ").unwrap();
+    let (code, report, errors) =
+        strayauth(&["replay", "--ledger-file", file.to_str().unwrap()], &tx);
+    std::fs::remove_file(&file).unwrap();
+    assert_eq!(code, Some(2), "{report}{errors}");
+    assert_eq!(report, "");
+    assert!(errors.starts_with("error: cannot read "), "{errors}");
+    assert!(!errors.contains("panicked"), "{errors}");
+}
+
+#[test]
+fn a_missing_file_ends_with_two() {
+    let saved = saved(Address::generate);
+    let tx = transaction(&saved.deposit);
+    let file = path("nowhere.json");
+    let (code, report, errors) =
+        strayauth(&["replay", "--ledger-file", file.to_str().unwrap()], &tx);
+    assert_eq!(code, Some(2), "{report}{errors}");
+    assert!(errors.contains("nowhere.json"), "{errors}");
+    assert!(!errors.contains("panicked"), "{errors}");
+}
