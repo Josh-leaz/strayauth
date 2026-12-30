@@ -10,7 +10,7 @@ use soroban_sdk::{
     Address, Bytes, Env,
 };
 use std::{cell::RefCell, collections::BTreeMap, rc::Rc};
-use strayauth::{Probe, ProbeError, Report};
+use strayauth::{LedgerSnapshot, Probe, ProbeError, Report};
 
 /// The check could not be done.
 #[derive(Debug, PartialEq, Eq)]
@@ -117,6 +117,25 @@ pub fn run(
         }
     }
     Err(ReplayError::Changing)
+}
+
+/// Probe the call in `tx` against a ledger saved in a file, such as one that `stellar snapshot create`
+/// writes. Nothing is read over the network, so the same file always gives the same report, also after
+/// the ledger is gone from every server.
+pub fn run_on_file(
+    ledger: LedgerSnapshot,
+    tx: &ContractTx,
+    later: u32,
+    assume_signed: &[ScAddress],
+) -> Result<Report, ReplayError> {
+    let call = tx.call.clone();
+    let mut probe = Probe::new(Env::clone, move |_, _| call.clone())
+        .on_ledger(ledger)
+        .later(later);
+    for wallet in assume_signed {
+        probe = probe.assume_signed_by(move |env| address(env, wallet));
+    }
+    probe.run().map_err(ReplayError::Probe)
 }
 
 /// One run with a new copy of the ledger. `None` if the copy is not the state of one ledger.
